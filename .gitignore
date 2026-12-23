@@ -1,0 +1,7 @@
+node_modules/
+*.log
+*.vsix
+coverage/
+dist/
+.DS_Store
+.vscode/

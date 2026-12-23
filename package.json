@@ -1,0 +1,110 @@
+{
+  "name": "ctags-companion",
+  "displayName": "Ctags Companion — Erlang Lite",
+  "description": "Lightweight Erlang diagnostics, hover and go-to-definition for VSCode (Ctags Companion fork).",
+  "author": {
+    "name": "Gediminas Zlatkus"
+  },
+  "license": "MIT",
+  "publisher": "gediminaszlatkus",
+  "icon": "logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gediminasz/ctags-companion"
+  },
+  "homepage": "https://github.com/gediminasz/ctags-companion",
+  "version": "2026.12.23",
+  "engines": {
+    "vscode": "^1.42.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Ctags Companion",
+      "properties": {
+        "ctags-companion.command": {
+          "type": "string",
+          "default": "ctags -R --fields=+nKz",
+          "description": "Command to generate the tags file. This command is used by the `Terminal > Run Task... > Ctags Companion: rebuild tags` task.",
+          "scope": "resource"
+        },
+        "ctags-companion.documentSelector": {
+          "default": {
+            "scheme": "file"
+          },
+          "description": "Document selector object used when registering symbol providers, read more at https://code.visualstudio.com/api/references/vscode-api#DocumentSelector."
+        },
+        "ctags-companion.readtagsGoToDefinitionCommand": {
+          "type": "string",
+          "default": "readtags -en",
+          "description": "The command used for the \"go to definition\" feature (i.e. F12 or Ctrl+click).",
+          "scope": "resource"
+        },
+        "ctags-companion.readtagsGoToSymbolInWorkspaceCommand": {
+          "type": "string",
+          "default": "readtags -enpi",
+          "description": "The command used for the \"go to symbol in workspace\" feature (i.e. Ctrl+T).",
+          "scope": "resource"
+        },
+        "ctags-companion.erlangLite.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable lightweight Erlang syntax and variable diagnostics."
+        },
+        "ctags-companion.ctagsGoToSymbolInEditorCommand": {
+          "type": "string",
+          "default": "ctags --fields=+nKz -f -",
+          "description": "The command used for the outline and the \"go to symbol in editor\" feature (i.e. Ctrl+Shift+O).",
+          "scope": "resource"
+        }
+      }
+    },
+    "commands": [
+      {
+        "category": "Ctags Companion",
+        "title": "Rebuild Ctags",
+        "command": "ctags-companion.rebuildCtags"
+      },
+      {
+        "category": "Ctags Companion",
+        "title": "Refresh Erlang Lite Diagnostics",
+        "command": "ctags-companion.liteRefresh"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/vscode": "*",
+    "@vscode/vsce": "*",
+    "jest": "*",
+    "ovsx": "*",
+    "typescript": "*"
+  },
+  "jest": {
+    "coverageThreshold": {
+      "global": {
+        "statements": 90,
+        "branches": 90,
+        "functions": 90,
+        "lines": 90
+      }
+    },
+    "restoreMocks": true,
+    "clearMocks": true
+  },
+  "__metadata": {
+    "installedTimestamp": 1796283972084,
+    "targetPlatform": "undefined",
+    "size": 73638
+  }
+}
