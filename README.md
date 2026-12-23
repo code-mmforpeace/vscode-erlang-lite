@@ -1,5 +1,7 @@
 # Erlang Lite for VSCode (Ctags Companion fork)
 
+[GitHub 仓库](https://github.com/code-mmforpeace/vscode-erlang-lite)
+
 轻量 Erlang 语言支持扩展（Visual Studio Code / VSCode，派生自 Ctags Companion）。
 不依赖 elp 语言服务器后端即可提供：语法/局部变量诊断、悬浮提示、定义跳转。
 

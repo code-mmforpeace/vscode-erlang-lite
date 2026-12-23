@@ -10,9 +10,9 @@
   "icon": "logo.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gediminasz/ctags-companion"
+    "url": "https://github.com/code-mmforpeace/vscode-erlang-lite"
   },
-  "homepage": "https://github.com/gediminasz/ctags-companion",
+  "homepage": "https://github.com/code-mmforpeace/vscode-erlang-lite",
   "version": "2026.12.23",
   "engines": {
     "vscode": "^1.42.0"
